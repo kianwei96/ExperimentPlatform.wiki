@@ -11,7 +11,7 @@ There are 4 scripts that are control the bulk of the experiment logic/flow, name
 3. Experiment.py
 4. controller_joystick.py
 
-* #### postercombiner.py
+* ### postercombiner.py
 
 Mainly interfaces with Rviz to enable poster (reward zone) modification and visualization.
 
@@ -19,15 +19,15 @@ Subscribing to:
 
 Publishing to:
 
-* #### gui.py
+* ### gui.py
 
 Uses QT framework to create a graphical interface, allowing users to set experiment parameters. 
 
-* #### Experiment.py
+* ### Experiment.py
 
 Main controller for actual experiment and trials. Recording of data is also controlled here.
 
-* #### controller_joystick.py
+* ### controller_joystick.py
 
 Maps secondary joystick input and controls whether it is allowed to actually move the platform.
 
