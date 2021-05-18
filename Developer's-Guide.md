@@ -4,12 +4,13 @@ Updated: 14/7/2020
 
 ## Program breakdown
 
-There are 4 scripts that are control the bulk of the experiment logic/flow, namely:
+There are 5 scripts that control the bulk of the experiment logic/flow, namely:
 
 1. postercombiner.py
 2. gui.py
 3. Experiment.py
 4. controller_joystick.py
+5. map.py
 
 * ### postercombiner.py
 
@@ -97,12 +98,36 @@ Description:
 
 Maps secondary joystick input (```joy```) and controls whether it is allowed to actually move the platform. Speed is (see to-do) throttled based on distance to wall, determined by LIDAR ```base_scan```. It also listens to ```trigger_msgs``` to lock the secondary joystick during the cue-onset period.
 
+* ### map.py
+
+Node: 
+
+1. ```Post_Process```
+
+Subscribing to:
+
+1. ```map``` - OccupancyGrid
+1. ```base_scan``` - LaserScan
+1. ```particlecloud``` - PoseArray
+1. ```amcl_pose``` - PoseWithCovarianceStamped
+
+Publishing to: 
+
+1. ```initialpose``` - PoseWithCovarianceStamped
+
+Description: 
+
+This script performs post-process amcl with scan-matching proposed in this [paper](https://www.hindawi.com/journals/complexity/2018/2327637/). The scan matching program has three class: OccupancyMap to handle the environment mapping and occupancy matrix matching with point coordinates; LaserSubs to convert laser scan data to 2d coordinate; PoseArray to check for particlecloud update and cloud convergence criteria; and PostProcessPose to handle the algorithmic matching, publish result to initial poses.
+
+## Eyelink branch
+
+
 ## To-do
 
-1. flags in ```controller_joystick.py``` -> ```update_flag()``` and ```move()``` may be slightly broken now (previously modified for ease of testing)
-1. Improve AMCL localization (physical environment modification, physical platform modification, or AMCL parameter tweaking)
+1. flags in ```controller_joystick.py``` -> ```update_flag()``` and ```move()``` may be slightly broken now (previously modified for ease of testing) (temp fixed). Some measurement for controller joystick for obstacle avoidance is a bit off
+1. Improve AMCL localization (fixed with map.py, tested for elevator L area in maptest1.pgm, tests for the maze may be needed)
 1. Check that the parameters, loading and saving in ```gui.py``` are all working fine (as of last update, only the maze parameters page has been rigorously tested)
-1. Set up hardware connection for Ripple (LPT) and Eyelink (ethernet)
+1. Set up hardware connection for Ripple (LPT). Hardware for Eyelink is completed, superposition is required
 1. Insert script into existing code for Ripple (trigger recording and saving around ```Experiment.py```)
 1. Insert script to allow for optional eyelink calibration stage, triggered on ```Start``` button, to be run before ```Experiment.py```
 1. Experiment script now does not account for poster direction and platform direction. Both sets of information available, just that checking function isn't implemented. Success should only be triggered if platform is in a cone area in front of poster, and is pointed toward the poster.
