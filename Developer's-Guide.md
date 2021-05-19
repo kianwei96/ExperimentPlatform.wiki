@@ -1,4 +1,4 @@
-Welcome to the Wiki! A more detailed explanation of how things work under the hood will be explained here, for future developers to have an easier transition. Scroll to the bottom for a list of potential to-do items and suggestions.
+## # Welcome to the Wiki! A more detailed explanation of how things work under the hood will be explained here, for future developers to have an easier transition. Scroll to the bottom for a list of potential to-do items and suggestions.
 
 Updated: 14/7/2020
 
@@ -47,11 +47,14 @@ Node:
 Publishing to: 
 
 1. ```file_name``` - String
+1. ```gui_settings``` - String (JSON form)
 
 Description: 
 
 
 This script uses QT framework to create a graphical interface, allowing users to set experiment parameters. Sends ```postercombiner.py``` the current csv file to edit through ```file_name``` topic. On clicking the start button, parameters are saved to a ```eparams.pkl``` file, and the ```Experiment.py``` script gets called.
+
+```gui_settings``` topic is used as a fix to correctly load the gui settings for controller joystick. This topic can be used further for parameter settings instead of loading from pkl file.
 
 
 * ### Experiment.py
@@ -120,17 +123,19 @@ Description:
 This script performs post-process amcl with scan-matching proposed in this [paper](https://www.hindawi.com/journals/complexity/2018/2327637/). The scan matching program has three class: OccupancyMap to handle the environment mapping and occupancy matrix matching with point coordinates; LaserSubs to convert laser scan data to 2d coordinate; PoseArray to check for particlecloud update and cloud convergence criteria; and PostProcessPose to handle the algorithmic matching, publish result to initial poses.
 
 ## Eyelink branch
-
+1. Eyelink Calibration is done via [this](https://github.com/grero/EyelinkCalibration)
+1. Eyelink.py is the class file for eyelink to start, end and save recording of the eyelink file
+1. calibrate_video.py is the file to perform set1 experiment
 
 ## To-do
 
-1. flags in ```controller_joystick.py``` -> ```update_flag()``` and ```move()``` may be slightly broken now (previously modified for ease of testing) (temp fixed). Some measurement for controller joystick for obstacle avoidance is a bit off
+1. Some measurement for controller joystick for obstacle avoidance is a bit off, unclear of how the conversion to meter is done in gui page
 1. Improve AMCL localization (fixed with map.py, tested for elevator L area in maptest1.pgm, tests for the maze may be needed)
-1. Check that the parameters, loading and saving in ```gui.py``` are all working fine (as of last update, only the maze parameters page has been rigorously tested)
-1. Set up hardware connection for Ripple (LPT). Hardware for Eyelink is completed, superposition is required
+1. Check that the parameters, loading and saving in ```gui.py``` are all working fine (as of last update, only the maze, platform page has been rigorously tested, some pages are outdated/ unused)
+1. Set up hardware connection for Ripple (LPT). Hardware for Eyelink is completed
+1. Tests for Eyelink during navigation is required
 1. Insert script into existing code for Ripple (trigger recording and saving around ```Experiment.py```)
-1. Insert script to allow for optional eyelink calibration stage, triggered on ```Start``` button, to be run before ```Experiment.py```
-1. Experiment script now does not account for poster direction and platform direction. Both sets of information available, just that checking function isn't implemented. Success should only be triggered if platform is in a cone area in front of poster, and is pointed toward the poster.
+1. Experiment script now accounts for poster direction and platform direction (Rigorous testing still needed, angle tolerance should be smaller than 90).
 1. Reward definition stage hard-codes number of rewards to 6, in ```postercombiner.py```, ```to_store``` variable [QOL improvement]
 1. Now unable to create new csv files from ```gui.py``` [QOL improvement]
 1. Some paths still need to be fixed to be relative [QOL improvement]
