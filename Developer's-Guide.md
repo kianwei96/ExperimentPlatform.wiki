@@ -1,6 +1,6 @@
-## # Welcome to the Wiki! A more detailed explanation of how things work under the hood will be explained here, for future developers to have an easier transition. Scroll to the bottom for a list of potential to-do items and suggestions.
+Welcome to the Wiki! A more detailed explanation of how things work under the hood will be explained here, for future developers to have an easier transition. Scroll to the bottom for a list of potential to-do items and suggestions.
 
-Updated: 14/7/2020
+Updated: 19/5/2021
 
 ## Program breakdown
 
