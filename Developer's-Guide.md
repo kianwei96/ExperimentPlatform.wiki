@@ -135,7 +135,7 @@ This script performs post-process amcl with scan-matching proposed in this [pape
 1. Set up hardware connection for Ripple (LPT). Hardware for Eyelink is completed
 1. Tests for Eyelink during navigation is required
 1. Insert script into existing code for Ripple (trigger recording and saving around ```Experiment.py```)
-1. Experiment script now accounts for poster direction and platform direction (Rigorous testing still needed, angle tolerance should be smaller than 90).
+1. [Experiment script now accounts for poster direction and platform direction ](https://github.com/kianwei96/ExperimentPlatform/commit/8ad4facbf138b445793f1a99f11b7c8f93872c86#diff-72d94f6c15ebed7a4d2dec351b2a2aeecb781354e36d37b550188f9d822aad9f)(Rigorous testing still needed, angle tolerance should be smaller than 90).
 1. Reward definition stage hard-codes number of rewards to 6, in ```postercombiner.py```, ```to_store``` variable [QOL improvement]
 1. Now unable to create new csv files from ```gui.py``` [QOL improvement]
 1. Some paths still need to be fixed to be relative [QOL improvement]
